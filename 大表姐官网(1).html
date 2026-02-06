@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题：突出个人IP+核心业务 -->
+    <title>大表姐西藏旅行 | 个人专属 · 女性西藏自驾旅拍定制</title>
+    <!-- SEO优化：关键词+描述，利于搜索引擎收录 -->
+    <meta name="keywords" content="大表姐西藏旅行,大表姐,西藏女性旅拍,川藏线自驾,西藏定制旅行,西藏旅拍">
+    <meta name="description" content="大表姐11年藏地深耕，专注女性专属西藏自驾旅拍，拒绝异性拼车，双机位旅拍一价全含，累计服务3万+女性，99%+好评，你的西藏安心之旅从这里开始！">
+    <!-- 引入阿里图标库：西藏特色+通用功能图标，无需本地下载 -->
+    <link rel="stylesheet" href="https://at.alicdn.com/t/c/font_4049927_9v6z9k8h75.css">
+    <style>
+        /* --- 核心变量：布达拉宫专属色调（保留原设计，新增浅色调提升层次感） --- */
+        :root {
+            --potala-red: #8a2c2c;      /* 赭红：品牌主色，藏地庄重感 */
+            --potala-red-light: #a53535;/* 浅赭红：悬浮加深，更有层次 */
+            --potala-white: #f9f8f6;    /* 米白：全局背景，纯洁柔和 */
+            --potala-white-deep: #f0ece6;/* 深米白：板块背景，区分层次 */
+            --potala-gold: #d4af37;     /* 金色：点缀色，藏地尊贵感 */
+            --potala-gold-light: #e6c850;/* 浅金色：悬浮高亮 */
+            --potala-black: #2b2b2b;    /* 深灰：正文，比纯黑更柔和 */
+            --potala-gray: #666;        /* 中灰：辅助文字 */
+            --potala-gray-light: #999;  /* 浅灰：边框/占位文字 */
+            --potala-light: #fff;       /* 白色：浅色文字/按钮悬浮 */
+            /* 阴影：从小到大，统一使用，提升立体感 */
+            --shadow-sm: 0 3px 10px rgba(0,0,0,0.05);
+            --shadow-md: 0 5px 15px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 25px rgba(0,0,0,0.12);
+            /* 统一过渡动效：所有交互都用这个，节奏一致 */
+            --transition: all 0.3s ease;
+            /* 通用间距：减少冗余代码 */
+            --gap-sm: 10px;
+            --gap-md: 20px;
+            --gap-lg: 30px;
+            --section-padding: 5rem 0;
+        }
+
+        /* --- 全局样式重置：消除浏览器默认样式差异 --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* 优先使用中文字体，保证跨设备显示一致 */
+            font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--potala-white);
+            color: var(--potala-black);
+            line-height: 1.7;
+            /* 全局平滑滚动：导航锚点跳转更丝滑 */
+            scroll-behavior: smooth;
+        }
+
+        /* 通用标签样式重置 */
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { border: none; background: none; cursor: pointer; }
+        img { max-width: 100%; display: block; border-radius: 6px; }
+        input, textarea {
+            border: 1px solid #eee;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 1rem;
+            width: 100%;
+            resize: none;
+            transition: var(--transition);
+        }
+        /* 输入框聚焦样式：金色高亮，提升交互感 */
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--potala-gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- 通用工具类：复用性强，减少冗余 --- */
+        /* 容器：限制最大宽度，居中显示，适配大屏 */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        /* 板块标题：全局统一，突出品牌色 */
+        .section-title {
+            color: var(--potala-red);
+            font-size: 2.2rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--potala-gold);
+            margin: 12px auto 0;
+            border-radius: 3px;
+        }
+        /* 文本居中 */
+        .text-center { text-align: center; }
+        /* 通用按钮：品牌主色，突出点击感 */
+        .btn {
+            background-color: var(--potala-gold);
+            color: var(--potala-red);
+            padding: 14px 35px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+        }
+        .btn:hover {
+            background-color: var(--potala-light);
+            color: var(--potala-red);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        /* 可点击元素统一手型 */
+        .btn, .tag, nav li, .case-item, .back-top, .copy-btn { cursor: pointer; }
+        /* 隐藏元素：用于移动端汉堡菜单 */
+        .hidden { display: none !important; }
+        /* 板块内边距：全局统一 */
+        .section { padding: var(--section-padding); }
+        /* 灰色背景板块：区分不同内容区 */
+        .bg-gray { background-color: var(--potala-white-deep); }
+        /* 红色背景板块：信任背书/底部咨询，突出重点 */
+        .bg-red { background-color: var(--potala-red); color: var(--potala-light); }
+        /* 金色文字 */
+        .text-gold { color: var(--potala-gold); }
+        /* 灰色文字 */
+        .text-gray { color: var(--potala-gray); }
+
+        /* --- 回到顶部按钮：固定在右下角，滚动显示 --- */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--potala-red);
+            color: var(--potala-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .back-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-top:hover {
+            background-color: var(--potala-gold);
+            color: var(--potala-red);
+        }
+
+        /* --- 导航栏：粘性定位，顶部固定，品牌色背景 --- */
+        header {
+            background-color: var(--potala-red);
+            color: var(--potala-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+        .header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* 品牌logo：突出大表姐个人IP */
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--potala-gold);
+            padding-bottom: 3px;
+            letter-spacing: 1px;
+        }
+        /* 桌面端导航 */
+        .nav-list {
+            display: flex;
+            gap: var(--gap-lg);
+        }
+        .nav-list li {
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+        .nav-list li:hover {
+            color: var(--potala-gold);
+        }
+        /* 移动端汉堡菜单按钮：隐藏桌面端 */
+        .menu-btn {
+            font-size: 1.5rem;
+            color: var(--potala-light);
+            display: none;
+        }
+        /* 移动端导航菜单：默认隐藏，点击展开 */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 250px;
+            height: 100vh;
+            background-color: var(--potala-red);
+            z-index: 9999;
+            padding: 2rem;
+            transform: translateX(100%);
+            transition: var(--transition);
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        }
+        .mobile-nav.show {
+            transform: translateX(0);
+        }
+        .mobile-nav .close-btn {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--potala-light);
+        }
+        .mobile-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-md);
+            font-size: 1.2rem;
+        }
+        .mobile-nav-list li {
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- 英雄横幅：全屏视觉，突出核心卖点，藏地风景背景 --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1546522728-4089c1784534?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* 视差效果，滚动更有层次感 */
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--potala-light);
+            padding: 0 10px;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            line-height: 1.3;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        /* 英雄区按钮：更大更突出 */
+        .hero .btn {
+            font-size: 1.2rem;
+            padding: 16px 40px;
+        }
+
+        /* --- 核心优势板块：网格布局，突出4大卖点，卡片悬浮动效 --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--gap-lg);
+        }
+        .feature-card {
+            background: var(--potala-light);
+            padding: 40px 30px;
+            border-top: 4px solid var(--potala-red);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border-radius: 6px;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--potala-gold);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .feature-card h3 {
+            color: var(--potala-red);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .feature-card p {
+            color: var(--potala-gray);
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        /* --- 关于大表姐板块：个人IP核心，图文结合，强化信任 --- */
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gap-lg);
+            align-items: center;
+        }
+        .about-img {
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        .about-img img {
+            transition: var(--transition);
+            height: 100%;
+            object-fit: cover;
+        }
+        .about-wrap:hover .about-img img {
+            transform: scale(1.05);
+        }
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--potala-red);
+            margin-bottom: 20px;
+        }
+        .about-content p {
+            color: var(--potala-gray);
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .about-content .about-info {
+            display: flex;
+            gap: var(--gap-md);
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .about-info-item {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 15px;
+            background-color: var(--potala-light);
+            border-radius: 6px;
+            box-shadow: var(--shadow-sm);
+        }
+        .about-info-item h4 {
+            font-size: 2rem;
+            color: var(--potala-gold);
+            margin-bottom: 5px;
+        }
+        .about-info-item p {
+            margin-bottom: 0;
+            color: var(--potala-black);
+            font-weight: 500;
+        }
+
+        /* --- 旅拍案例板块：网格布局，展示大片，卡片悬浮效果 --- */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--gap-md);
+        }
+        .case-item {
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 300px;
+        }
+        .case-item img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .case-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .case-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- 精选行程板块：列表布局，突出行程类型，标签区分 --- */
+        .trip-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-md);
+        }
+        .trip-item {
+            background: var(--potala-light);
+            padding: 25px;
+            border-left: 5px solid var(--potala-gold);
+            border-radius: 6px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .trip-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .trip-info h4 {
+            font-size: 1.4rem;
+            color: var(--potala-red);
+            margin-bottom: 8px;
+        }
+        .trip-info p {
+            color: var(--potala-gray);
+            font-size: 0.95rem;
+        }
+        .trip-tag {
+            background: var(--potala-red);
+            color: var(--potala-light);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .trip-tag:hover {
+            background-color: var(--potala-red-light);
+        }
+
+        /* --- 信任背书板块：红色背景，金色数字，突出核心数据 --- */
+        .trust-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px 20px;
+            margin-top: 2rem;
+        }
+        .trust-item {
+            text-align: center;
+            padding: 20px;
+        }
+        .trust-item h2 {
+            font-size: 3rem;
+            color: var(--potala-gold);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .trust-item p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* --- 在线咨询板块：表单布局，方便用户留资，金色边框突出 --- */
+        .contact-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--potala-gold);
+        }
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gap-md);
+        }
+        .form-full {
+            grid-column: 1 / -1; /* 占满整行 */
+        }
+        .contact-form .btn {
+            grid-column: 1 / -1;
+            border: none;
+            font-size: 1.1rem;
+            padding: 14px 0;
+        }
+        /* 联系方式展示：一键复制 */
+        .contact-info {
+            max-width: 800px;
+            margin: 40px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--gap-lg);
+            justify-content: center;
+            align-items: center;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .contact-info-item .icon {
+            color: var(--potala-gold);
+            font-size: 1.4rem;
+        }
+        .contact-info-item .copy-text {
+            color: var(--potala-gold);
+            font-weight: 700;
+            user-select: all;
+        }
+        .copy-btn {
+            color: var(--potala-light);
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .copy-btn:hover {
+            color: var(--potala-gold-light);
+        }
+
+        /* --- 页脚：版权信息，简洁大气 --- */
+        footer {
+            background-color: var(--potala-black);
+            color: var(--potala-gray-light);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        footer p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        footer .copyright {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- 移动端适配：768px以下设备，全响应式 --- */
+        @media (max-width: 768px) {
+            /* 重置变量：适配小屏间距和字体 */
+            :root {
+                --section-padding: 3rem 0;
+                --gap-lg: 20px;
+                --gap-md: 15px;
+            }
+            /* 导航：隐藏桌面端，显示汉堡按钮 */
+            .nav-list { display: none; }
+            .menu-btn { display: block; }
+            /* 英雄区：缩小字体，适配小屏 */
+            .hero { height: 80vh; background-attachment: scroll; }
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content p { font-size: 1.1rem; }
+            /* 板块标题：缩小字体 */
+            .section-title { font-size: 1.8rem; margin-bottom: 2.5rem; }
+            /* 关于大表姐：单列布局，图文上下排列 */
+            .about-wrap { grid-template-columns: 1fr; }
+            .about-img { height: 300px; }
+            /* 旅拍案例：卡片高度适配 */
+            .case-item { height: 200px; }
+            /* 信任背书：数字字体缩小 */
+            .trust-item h2 { font-size: 2.2rem; }
+            .trust-item p { font-size: 1rem; }
+            /* 在线咨询：表单单列布局 */
+            .contact-form { grid-template-columns: 1fr; }
+            .contact-wrap { padding: 25px 20px; }
+            /* 联系方式：单列布局 */
+            .contact-info { flex-direction: column; align-items: flex-start; }
+            .contact-info-item { width: 100%; justify-content: space-between; }
+            /* 回到顶部：缩小，位置调整 */
+            .back-top { width: 45px; height: 45px; bottom: 20px; right: 20px; }
+        }
+
+        /* --- 小屏手机适配：480px以下 --- */
+        @media (max-width: 480px) {
+            .logo { font-size: 1.4rem; }
+            .hero-content h1 { font-size: 1.8rem; }
+            .feature-card { padding: 30px 20px; }
+            .case-item { height: 180px; }
+            .trip-item { padding: 20px 15px; }
+            .trip-info h4 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container header-wrap">
+            <div class="logo">大表姐西藏旅行</div>
+            <!-- 桌面端导航 -->
+            <ul class="nav-list">
+                <li><a href="#feature">核心优势</a></li>
+                <li><a href="#about">关于大表姐</a></li>
+                <li><a href="#case">旅拍案例</a></li>
+                <li><a href="#trip">精选行程</a></li>
+                <li><a href="#contact">在线咨询</a></li>
+            </ul>
+            <!-- 移动端汉堡按钮 -->
+            <button class="menu-btn" id="menuBtn">
+                <i class="iconfont icon-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 移动端导航菜单 -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="close-btn" id="closeBtn">
+            <i class="iconfont icon-close"></i>
+        </button>
+        <ul class="mobile-nav-list">
+            <li><a href="#feature" onclick="closeMobileNav()">核心优势</a></li>
+            <li><a href="#about" onclick="closeMobileNav()">关于大表姐</a></li>
+            <li><a href="#case" onclick="closeMobileNav()">旅拍案例</a></li>
+            <li><a href="#trip" onclick="closeMobileNav()">精选行程</a></li>
+            <li><a href="#contact" onclick="closeMobileNav()">在线咨询</a></li>
+        </ul>
+    </div>
+
+    <!-- 英雄横幅 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>女性专属 · 西藏自驾旅拍</h1>
+            <p>11年藏地深耕，拒绝异性拼车尴尬，双机位旅拍一价全含，做有温度的西藏旅行</p>
+            <a href="#contact" class="btn">立即定制我的西藏之旅</a>
+        </div>
+    </section>
+
+    <!-- 核心优势板块 -->
+    <section class="section text-center" id="feature">
+        <div class="container">
+            <h2 class="section-title">为什么选择大表姐？</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon iconfont icon-woman"></div>
+                    <h3>女性专属团</h3>
+                    <p>1车仅3客+1女性领队/老司机，从根源杜绝异性拼车尴尬，全程配备女性生理/高反专属物资，安心出行。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon iconfont icon-camera"></div>
+                    <h3>双机位旅拍</h3>
+                    <p>专业单反人像+无人机航拍，摄影师兼领队，懂藏地更懂拍照，底片全送+精修，轻松拥有藏地氛围感大片。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon iconfont icon-safe"></div>
+                    <h3>0事故 0投诉</h3>
+                    <p>累计服务3万+女性，双重监管+6位保证金，全程正规硬派越野车，随车配备医用氧气，藏地路况熟门熟路。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon iconfont icon-money"></div>
+                    <h3>一价全含无隐形消费</h3>
+                    <p>0购物、0自费、0隐形消费，车、油、住、吃、门票全包，甚至矿泉水、纸巾等小物资都贴心包含。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于大表姐板块（个人IP核心） -->
+    <section class="section bg-gray" id="about">
+        <div class="container">
+            <h2 class="section-title text-center">关于大表姐</h2>
+            <div class="about-wrap">
+                <div class="about-img">
+                    <!-- 大表姐个人形象图（占位，可替换为真实照片） -->
+                    <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=1000&auto=format&fit=crop" alt="大表姐西藏旅拍">
+                </div>
+                <div class="about-content">
+                    <h3>11年藏地深耕，做你的西藏专属向导</h3>
+                    <p>大家好，我是大表姐，一个在西藏深耕11年的旅行人，从最初的藏地背包客，到如今专注女性西藏旅拍定制，我走过川藏线、滇藏线、新藏线等所有藏地经典路线，熟悉每一处小众秘境和拍照打卡点。</p>
+                    <p>因为自己是女性，更懂女性进藏的顾虑：担心拼车遇到异性的尴尬、担心高反无人照顾、担心拍照不好看、担心行程被坑... 所以我创立了「大表姐西藏旅行」，只做女性专属团，把所有顾虑都提前解决。</p>
+                    <p>我的初心很简单：让每一位姐妹都能安心、开心地走进西藏，不用做攻略，不用担风险，只需要享受风景，剩下的一切交给我，让西藏之旅成为你人生中最美好的回忆。</p>
+                    <div class="about-info">
+                        <div class="about-info-item">
+                            <h4>11年</h4>
+                            <p>藏地经验</p>
+                        </div>
+                        <div class="about-info-item">
+                            <h4>3万+</h4>
+                            <p>服务女性</p>
+                        </div>
+                        <div class="about-info-item">
+                            <h4>99%+</h4>
+                            <p>好评率</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅拍案例板块（视觉展示，突出旅拍效果） -->
+    <section class="section text-center" id="case">
+        <div class="container">
+            <h2 class="section-title">旅拍大片展示</h2>
+            <p class="text-gray" style="margin-bottom: 30px; font-size: 1.1rem;">每一张都是真实客片，你的西藏大片也可以这样美</p>
+            <div class="case-grid">
+                <!-- 旅拍案例图（均为西藏高清风景/人像占位，可替换为真实客片） -->
+                <div class="case-item"><img src="https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?q=80&w=1074&auto=format&fit=crop" alt="西藏旅拍案例1"></div>
+                <div class="case-item"><img src="https://images.unsplash.com/photo-1574634525134-81f1c2fb709a?q=80&w=1074&auto=format&fit=crop" alt="西藏旅拍案例2"></div>
+                <div class="case-item"><img src="https://images.unsplash.com/photo-1564594730602-924205af9837?q=80&w=1072&auto=format&fit=crop" alt="西藏旅拍案例3"></div>
+                <div class="case-item"><img src="https://images.unsplash.com/photo-1556807047-55151bb9c0a5?q=80&w=1074&auto=format&fit=crop" alt="西藏旅拍案例4"></div>
+                <div class="case-item"><img src="https://images.unsplash.com/photo-1544510808-91bcbee1df55?q=80&w=1074&auto=format&fit=crop" alt="西藏旅拍案例5"></div>
+                <div class="case-item"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1074&auto=format&fit=crop" alt="西藏旅拍案例6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精选行程板块 -->
+    <section class="section bg-gray" id="trip">
+        <div class="container text-center">
+            <h2 class="section-title">精选行程</h2>
+            <p class="text-gray" style="margin-bottom: 30px; font-size: 1.1rem;">多种行程可选，也可根据你的时间/需求私人定制</p>
+            <div class="trip-list">
+                <div class="trip-item">
+                    <div class="trip-info">
+                        <h4>经典线：川藏/滇藏精华之旅</h4>
+                        <p>适合初次进藏、独自女性 | 成都/大理出发 | 打卡经典景点+基础旅拍</p>
+                    </div>
+                    <div class="trip-tag">10天9晚</div>
+                </div>
+                <div class="trip-item">
+                    <div class="trip-info">
+                        <h4>深度线：藏地小众秘境全覆盖</h4>
+                        <p>适合慢玩、深度体验 | 探索导航无记录美景 | 全机位旅拍+小众打卡</p>
+                    </div>
+                    <div class="trip-tag">15天14晚</div>
+                </div>
+                <div class="trip-item">
+                    <div class="trip-info">
+                        <h4>轻奢线：拉萨周边精致旅拍</h4>
+                        <p>适合时间有限、偏爱轻松 | 拉萨出发 | 布达拉宫/羊卓雍措等核心旅拍</p>
+                    </div>
+                    <div class="trip-tag">5天4晚</div>
+                </div>
+                <div class="trip-item">
+                    <div class="trip-info">
+                        <h4>定制团：家庭/闺蜜/企业专属</h4>
+                        <p>一团一议 | 供氧住宿 + 随行医护 + 专属摄影师 | 全程私人定制</p>
+                    </div>
+                    <div class="trip-tag">灵活定制</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 信任背书板块 -->
+    <section class="section bg-red text-center">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--potala-light);">11年深耕，用数据说话</h2>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <h2>11年</h2>
+                    <p>藏地深耕经验</p>
+                </div>
+                <div class="trust-item">
+                    <h2>30,000+</h2>
+                    <p>累计服务女性</p>
+                </div>
+                <div class="trust-item">
+                    <h2>99%+</h2>
+                    <p>客户好评率</p>
+                </div>
+                <div class="trust-item">
+                    <h2>0</h2>
+                    <p>安全事故/投诉</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在线咨询板块（获客核心，表单+联系方式） -->
+    <section class="section bg-red text-center" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--potala-light);">在线咨询 · 定制行程</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem; opacity: 0.9;">填写你的需求，大表姐团队会第一时间联系你，也可直接添加微信/致电咨询</p>
+            <!-- 在线咨询表单 -->
+            <div class="contact-wrap">
+                <form class="contact-form" id="contactForm">
+                    <input type="text" name="name" placeholder="你的姓名" required>
+                    <input type="tel" name="phone" placeholder="你的手机号" required>
+                    <input type="text" name="time" placeholder="计划出行时间" required>
+                    <input type="text" name="people" placeholder="出行人数/同行人" required>
+                    <textarea name="demand" rows="4" placeholder="你的出行需求（如：经典线/深度线/旅拍重点等）" class="form-full"></textarea>
+                    <button type="submit" class="btn">提交需求 · 立即咨询</button>
+                </form>
+            </div>
+            <!-- 联系方式（一键复制） -->
+            <div class="contact-info">
+                <div class="contact-info-item">
+                    <span class="icon iconfont icon-wechat"></span>
+                    <span>大表姐微信号：</span>
+                    <span class="copy-text" id="wechatText">dabiaojielvxing</span>
+                    <button class="copy-btn" data-copy="wechatText">复制</button>
+                </div>
+                <div class="contact-info-item">
+                    <span class="icon iconfont icon-phone"></span>
+                    <span>咨询热线：</span>
+                    <span class="copy-text" id="phoneText">18595905666</span>
+                    <button class="copy-btn" data-copy="phoneText">复制</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>大表姐西藏旅行 · 专注女性专属西藏自驾旅拍 | 11年藏地经验 · 一价全含 · 0隐形消费</p>
+            <p class="copyright">© 2026 大表姐西藏旅行 版权所有 | 本网站由大表姐个人打造</p>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <div class="back-top" id="backTop">
+        <i class="iconfont icon-arrow-up"></i>
+    </div>
+
+    <!-- 原生JS：实现汉堡菜单、回到顶部、一键复制、表单提交提示 -->
+    <script>
+        // 1. 移动端汉堡菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const backTop = document.getElementById('backTop');
+
+        menuBtn.addEventListener('click', () => {
+            mobileNav.classList.add('show');
+            document.body.style.overflow = 'hidden'; // 禁止背景滚动
+        });
+
+        closeBtn.addEventListener('click', closeMobileNav);
+
+        function closeMobileNav() {
+            mobileNav.classList.remove('show');
+            document.body.style.overflow = 'auto'; // 恢复背景滚动
+        }
+
+        // 2. 回到顶部按钮
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backTop.classList.add('show');
+            } else {
+                backTop.classList.remove('show');
+            }
+        });
+
+        backTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 3. 一键复制联系方式
+        const copyBtns = document.querySelectorAll('.copy-btn');
+        copyBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const textId = btn.getAttribute('data-copy');
+                const text = document.getElementById(textId).textContent;
+                // 复制到剪贴板
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = btn.textContent;
+                    btn.textContent = '已复制';
+                    // 2秒后恢复原文字
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                    }, 2000);
+                }).catch(err => {
+                    alert('复制失败，请手动复制！');
+                    console.error('复制失败：', err);
+                });
+            });
+        });
+
+        // 4. 表单提交提示
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // 阻止默认提交
+            // 模拟提交成功
+            alert('你的需求已提交成功！大表姐团队会在10分钟内联系你，请保持手机畅通～');
+            contactForm.reset(); // 重置表单
+        });
+
+        // 5. 导航链接点击平滑滚动（兼容移动端）
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
